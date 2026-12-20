@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(npx astro:*)",
+      "Bash(npx pagefind:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(du:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "WebFetch(domain:gap-pays-gavot.asso-web.com)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Edit(crawl/**)",
+      "Write(crawl/**)"
+    ]
+  }
+}
