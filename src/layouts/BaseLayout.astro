@@ -3,6 +3,7 @@
 // pour réutiliser le CSS d'origine tel quel. Publicités, stats, captcha, connexion et CKEditor sont retirés.
 import site from '../data/site.json';
 import { url } from '../lib/base';
+import { getCalendarEvents } from '../lib/events';
 
 interface Props {
   title: string;
@@ -14,6 +15,7 @@ interface Props {
 }
 const { title, description = '', keywords = '', active = null, searchable = true, searchTitle = '' } = Astro.props;
 const here = decodeURIComponent(Astro.url.pathname);
+const calendarEvents = getCalendarEvents().map((e) => ({ ...e, href: url(e.href) }));
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -93,6 +95,14 @@ const here = decodeURIComponent(Astro.url.pathname);
                         </ul></div></div>
                       </div>
                     )}
+                    <div class="box" data-pagefind-ignore>
+                      <div class="title"><div class="title-holder"><h3>Calendrier</h3></div></div>
+                      <div class="entry-content">
+                        <div class="calendar" id="calendar" data-events={JSON.stringify(calendarEvents)}>
+                          <noscript><p><a href={url('/evenement.html')}>Voir les événements à venir</a></p></noscript>
+                        </div>
+                      </div>
+                    </div>
                     {site.news.length > 0 && (
                       <div class="box">
                         <div class="title"><div class="title-holder"><h3>Actualités</h3></div></div>

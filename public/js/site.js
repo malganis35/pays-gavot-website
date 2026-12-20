@@ -24,3 +24,47 @@ $(function () {
     if ($.trim($(this).next().html()) !== '') $(this).next().slideToggle();
   });
 });
+
+// Calendrier de la colonne de droite : navigation par mois côté client, à partir des événements fournis au build
+$(function () {
+  var $cal = $('#calendar');
+  if (!$cal.length) return;
+  var events = JSON.parse($cal.attr('data-events') || '[]');
+  var months = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+  var days = ['Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'];
+  var now = new Date();
+  var year = now.getFullYear(), month = now.getMonth();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return $('<div>').text(s).html(); }
+  function render() {
+    var first = (new Date(year, month, 1).getDay() + 6) % 7; // lundi = 0
+    var count = new Date(year, month + 1, 0).getDate();
+    var html = '<table id="calendrier" class="table"><tr>' +
+      '<td class="fleches"><a href="#" data-step="-1" aria-label="Mois précédent">&laquo;</a></td>' +
+      '<td class="nom_mois" colspan="5">' + months[month] + ' ' + year + '</td>' +
+      '<td class="fleches"><a href="#" data-step="1" aria-label="Mois suivant">&raquo;</a></td></tr><tr class="noms_jours">';
+    for (var i = 0; i < 7; i++) html += '<td>' + days[i] + '</td>';
+    html += '</tr><tr>';
+    for (i = 0; i < first; i++) html += '<td class="cases_vides"></td>';
+    for (var d = 1; d <= count; d++) {
+      if ((first + d - 1) % 7 === 0 && d > 1) html += '</tr><tr>';
+      var key = year + '-' + pad(month + 1) + '-' + pad(d);
+      var todays = events.filter(function (e) { return e.start <= key && key <= e.end; });
+      if (todays.length) {
+        html += '<td class="evenement"><a href="' + esc(todays[0].href) + '" title="' + esc(todays.map(function (e) { return e.title; }).join(' / ')) + '">' + d + '</a></td>';
+      } else {
+        var isToday = year === now.getFullYear() && month === now.getMonth() && d === now.getDate();
+        html += '<td class="' + (isToday ? 'aujourdhui' : 'jours') + '">' + d + '</td>';
+      }
+    }
+    for (i = (first + count) % 7; i > 0 && i < 7; i++) html += '<td class="cases_vides"></td>';
+    $cal.html(html + '</tr></table>');
+  }
+  $cal.on('click', 'a[data-step]', function (e) {
+    e.preventDefault();
+    month += parseInt($(this).attr('data-step'), 10);
+    if (month < 0) { month = 11; year--; } else if (month > 11) { month = 0; year++; }
+    render();
+  });
+  render();
+});
