@@ -15,6 +15,9 @@ $(function () {
     $('span.sf-sub-indicator').empty();
   }
 
+  // Galeries photo (Highslide d'origine remplacé par Fancybox)
+  if ($.fn.fancybox) $('a.fancybox').fancybox({ padding: 4, loop: true });
+
   // Menu latéral : ouvre le groupe contenant la page courante, bascule au clic
   $('.selected_menu').parent().parent().parent().show();
   $('div.slidable').click(function () {

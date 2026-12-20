@@ -11,7 +11,7 @@ interface Props {
   active?: string | null;
 }
 const { title, description = '', keywords = '', active = null } = Astro.props;
-const year = new Date().getFullYear();
+const here = decodeURIComponent(Astro.url.pathname);
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -112,7 +112,7 @@ const year = new Date().getFullYear();
                         <div class="entry-content" style={g.open ? undefined : 'display:none'}>
                           <ul>
                             {g.items.map((i) => (
-                              <li><a href={url(i.href)} class={Astro.url.pathname.endsWith(i.href) ? 'selected_menu' : undefined}>{i.label}</a></li>
+                              <li><a href={url(i.href)} class={here.endsWith(i.href) ? 'selected_menu' : undefined}>{i.label}</a></li>
                             ))}
                           </ul>
                         </div>
