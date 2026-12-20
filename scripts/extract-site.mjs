@@ -98,6 +98,8 @@ for (const file of files) {
     source: file,
     path: name,
     title: $('title').text().trim(),
+    // Titre propre à la page (le <title> d'origine est identique partout) : utilisé par la recherche
+    heading: (content.find('h1').first().text() || content.find('.meta h2').first().text() || content.find('h2').first().text()).replace(/\s+/g, ' ').trim(),
     description: meta('description'),
     keywords: meta('keywords'),
     active: fixUrl($('#onglet li.active a').attr('href') ?? '') || null,
