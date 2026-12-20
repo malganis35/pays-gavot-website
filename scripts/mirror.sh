@@ -21,6 +21,16 @@ echo "== Étape 1 : pages (délai ${PAGE_WAIT}s) =="
   --domains=gap-pays-gavot.asso-web.com \
   -o ../logs/mirror-pages.log -i ../inventory/urls.txt) || echo "wget pages : code $? (erreurs 404 possibles, voir logs/mirror-pages.log)"
 
+# Polices : servies par le CDN static.asso-web.com/201/fonts/ (404 sur le domaine du site)
+echo "== Polices (CDN static) =="
+grep -ohE 'fonts/[A-Za-z0-9_.-]+\.(ttf|otf|woff2?)' crawl/css/fonts.css | sort -u > logs/fonts.txt
+mkdir -p crawl/fonts
+while IFS= read -r f; do
+  [ -f "crawl/$f" ] || curl -fsSL -A "$UA" -o "crawl/$f" "https://static.asso-web.com/201/$f" \
+    || { rm -f "crawl/$f"; echo "police introuvable : $f"; }
+  sleep "$ASSET_WAIT"
+done < logs/fonts.txt
+
 for pass in 1 2; do
   echo "== Étape 2, passe $pass : assets (délai ${ASSET_WAIT}s) =="
   python3 -I scripts/extract-assets.py crawl > "logs/assets-pass$pass.txt"
