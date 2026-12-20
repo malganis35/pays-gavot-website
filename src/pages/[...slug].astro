@@ -7,6 +7,7 @@ import { withBase } from '../lib/base';
 interface PageData {
   path: string;
   title: string;
+  heading?: string;
   description: string;
   keywords: string;
   active: string | null;
@@ -31,6 +32,6 @@ if (page.path === 'contact') {
   html = html.replace(/<form action="[^"]*"/, `<form action="${endpoint}"`);
 }
 ---
-<BaseLayout title={page.title} description={page.description} keywords={page.keywords} active={page.active}>
+<BaseLayout title={page.title} description={page.description} keywords={page.keywords} active={page.active} searchTitle={page.heading}>
   <Fragment set:html={withBase(html)} />
 </BaseLayout>

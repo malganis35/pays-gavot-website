@@ -9,8 +9,10 @@ interface Props {
   description?: string;
   keywords?: string;
   active?: string | null;
+  searchTitle?: string; // titre affiché dans les résultats de recherche
+  searchable?: boolean; // false : page exclue de l'index de recherche
 }
-const { title, description = '', keywords = '', active = null } = Astro.props;
+const { title, description = '', keywords = '', active = null, searchable = true, searchTitle = '' } = Astro.props;
 const here = decodeURIComponent(Astro.url.pathname);
 ---
 <!DOCTYPE html>
@@ -67,11 +69,22 @@ const here = decodeURIComponent(Astro.url.pathname);
             <div class="main-frame">
               <div class="main-frame2">
                 <div id="twocolumns">
-                  <div id="content">
+                  <div id="content" data-pagefind-body={searchable ? "" : undefined} data-pagefind-meta={searchTitle ? `title:${searchTitle}` : undefined}>
                     <slot />
                   </div>
 
                   <div class="sidebar">
+                    <div class="block" data-pagefind-ignore>
+                      <div class="block-holder">
+                        <h3 class="ico1" style="text-transform: uppercase;">RECHERCHER <br />SUR LE SITE</h3>
+                        <form method="get" action={url('/rechercher.html')} class="search">
+                          <fieldset>
+                            <input value="" type="text" class="text-input" name="q" size="33" maxlength="255" id="sbi" title="Entrez les termes que vous recherchez" />
+                            <input class="submit" type="submit" value="OK" id="sbb" title="Rechercher" />
+                          </fieldset>
+                        </form>
+                      </div>
+                    </div>
                     {site.events.length > 0 && (
                       <div class="box">
                         <div class="title"><div class="title-holder"><h3>Evénements</h3></div></div>
