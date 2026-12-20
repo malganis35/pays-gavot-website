@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Variables de dépôt (publiques, pas des secrets) : URL des médias sur Cloudflare R2
+      MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,11 +27,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Vérifier la variable MEDIA_BASE_URL (les médias ne sont pas dans git)
+        run: test -n "$MEDIA_BASE_URL" || { echo "Variable de dépôt MEDIA_BASE_URL manquante"; exit 1; }
       - run: npm run build
         env:
-          # URL publique du formulaire Formspree (variable de dépôt, pas un secret)
           PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
       - run: ./scripts/compare-urls.sh dist
+      - run: node scripts/check-links.mjs dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
