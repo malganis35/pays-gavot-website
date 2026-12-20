@@ -20,6 +20,10 @@ jobs:
     env:
       # Variables de dépôt (publiques, pas des secrets) : URL des médias sur Cloudflare R2
       MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+      # Site de projet GitHub Pages : https://malganis35.github.io/pays-gavot-website/
+      # Avec un domaine personnalisé : SITE_URL=https://mon-domaine.fr et BASE_PATH vide.
+      SITE_URL: https://malganis35.github.io
+      BASE_PATH: /pays-gavot-website
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
