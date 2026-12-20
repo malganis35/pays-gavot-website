@@ -9,9 +9,10 @@ mkdir -p public
 rsync -a --delete \
   --exclude='*.html' --exclude='*.php' --exclude='robots.txt' \
   --exclude='ckeditor/' --exclude='highslide/' --exclude='hackpng.js' \
-  --exclude='*\?*' \
+  --exclude='*\?*' --exclude='site.js' \
   crawl/css crawl/img crawl/js crawl/fonts crawl/uploaded public/
 
+# (public/js/site.js est écrit à la main : exclu de la synchronisation, donc jamais supprimé par --delete)
 # color.php est un CSS généré côté serveur : on le fige sous un nom statique
 cp crawl/css/color.php.css public/css/color.css
 rm -f public/css/color.php.css
