@@ -2,6 +2,5 @@
   39 evenement
   17 galerie
    4 page-php
-   4 forum
    1 actualite
    1 accueil
