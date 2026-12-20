@@ -16,7 +16,8 @@ Site de l'association « Groupe Folklorique Le Pays Gavot » (Gap). Mandat de mi
 - `crawl/` : miroir brut du site d'origine. **Lecture seule, jamais édité à la main**, ignoré par git, régénérable avec `scripts/mirror.sh`.
 - `inventory/` : listes d'URLs (`urls.txt`, `urls-by-type.txt`) produites par `scripts/inventory.sh`. Versionné.
 - `scripts/` : outils shell (inventaire, miroir, comparaison d'URLs).
-- `src/`, `public/` : projet Astro (à créer à l'étape suivante).
+- `src/`, `public/` : projet Astro. `src/content/pages/` et `src/data/` sont générés par `extract-site.mjs` ; `public/uploaded/` est ignoré par git.
+- `docs/HANDOFF.md` : passation de session.
 - `.github/workflows/deploy.yml` : déploiement Pages.
 
 ## Règles
@@ -34,5 +35,13 @@ Site de l'association « Groupe Folklorique Le Pays Gavot » (Gap). Mandat de mi
 ```bash
 ./scripts/inventory.sh      # liste les URLs depuis sitemap.xml
 ./scripts/mirror.sh         # miroir dans crawl/ (lent : crawl-delay 10 s)
-./scripts/compare-urls.sh   # compare inventory/urls.txt avec dist/
+./scripts/sync-public.sh    # crawl/ -> public/ (assets ; public/uploaded/ reste hors git)
+node scripts/extract-site.mjs   # crawl/ -> src/content/pages/*.json + src/data/site.json
+npm run build               # astro build + index Pagefind -> dist/
+./scripts/compare-urls.sh dist  # 0 URL d'origine manquante
+node scripts/check-links.mjs dist  # 0 lien interne cassé
 ```
+
+## Reprise de session
+État d'avancement, pièges connus et prochaines étapes : **`docs/HANDOFF.md`** (à lire en premier).
+Conventions de commit : Conventional Commits, commits unitaires et logiques, aucun fichier lourd (médias sur Cloudflare R2), pas de `git push` sans demande.
