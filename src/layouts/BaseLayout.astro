@@ -1,0 +1,148 @@
+---
+// Layout commun : reproduit la structure HTML d'origine (header, onglets, colonnes, pied de page)
+// pour réutiliser le CSS d'origine tel quel. Publicités, stats, captcha, connexion et CKEditor sont retirés.
+import site from '../data/site.json';
+import { url } from '../lib/base';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  active?: string | null;
+}
+const { title, description = '', keywords = '', active = null } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="robots" content="index, follow" />
+    {description && <meta name="description" content={description} />}
+    {keywords && <meta name="keywords" content={keywords} />}
+    <link rel="icon" type="image/png" href={url('/uploaded/favicon/favicon.png')} />
+    <link rel="alternate" type="application/rss+xml" title="Flux RSS des actualités" href={url('/rss.xml')} />
+    <link rel="stylesheet" href={url('/css/css.css')} />
+    <link rel="stylesheet" href={url('/css/color.css')} />
+    <link rel="stylesheet" href={url('/css/fonts.css')} />
+    <link rel="stylesheet" href={url('/css/jquery.fancybox.css')} />
+    <link rel="stylesheet" href={url('/css/superfish.css')} />
+    <script is:inline src={url('/js/jquery-1.7.1.min.js')}></script>
+    <script is:inline src={url('/js/jquery.fancybox.pack.js')}></script>
+    <script is:inline src={url('/js/jquery.cycle.all.js')}></script>
+    <script is:inline src={url('/js/superfish.js')}></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="page">
+      <div id="wrapper">
+        <div id="header">
+          <div class="panel">
+            <div class="panel-holder">
+              <a href={url('/rss.xml')} class="rss">rss</a>
+              <div class="text-box">
+                <span class="image"><a href={url('/')}><img src={url(site.logo)} alt={site.siteTitle} height="70" /></a></span>
+                <div class="text">
+                  <h1>{site.siteTitle}</h1>
+                  <p><em></em></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-box">
+            <ul id="onglet">
+              {site.nav.map((n) => (
+                <li class={n.href === active ? 'active' : undefined}>
+                  <a href={url(n.href)}><span>{n.label}</span></a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div id="main">
+          <div class="main-holder">
+            <div class="main-frame">
+              <div class="main-frame2">
+                <div id="twocolumns">
+                  <div id="content">
+                    <slot />
+                  </div>
+
+                  <div class="sidebar">
+                    {site.events.length > 0 && (
+                      <div class="box">
+                        <div class="title"><div class="title-holder"><h3>Evénements</h3></div></div>
+                        <div class="entry-content"><div class="text"><ul>
+                          {site.events.map((e) => <li style="padding-left : 0px;"><a href={url(e.href)}>{e.label}</a></li>)}
+                        </ul></div></div>
+                      </div>
+                    )}
+                    {site.news.length > 0 && (
+                      <div class="box">
+                        <div class="title"><div class="title-holder"><h3>Actualités</h3></div></div>
+                        <div class="entry-content"><div class="text"><ul>
+                          {site.news.map((n) => <li style="padding-left : 0px;"><a href={url(n.href)}>{n.label}</a></li>)}
+                        </ul></div></div>
+                      </div>
+                    )}
+                    {site.gallery.length > 0 && (
+                      <div class="box">
+                        <div class="title"><div class="title-holder"><h3>Galerie photo</h3></div></div>
+                        <div class="entry-content">
+                          {site.gallery.map((g) => (
+                            <div class="photo">
+                              <a href={url(g.href)}><img src={url(g.img)} alt={g.label} /></a>
+                              <p style="text-align:center"><a href={url(g.href)} class="photo">{g.label}</a></p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div class="sidebar">
+                  <div class="box">
+                    {site.menu.map((g) => (
+                      <>
+                        <div class={`title h1_head${g.open ? '' : ' slidable'}`}><div class="title-holder"><h3>{g.title}</h3></div></div>
+                        <div class="entry-content" style={g.open ? undefined : 'display:none'}>
+                          <ul>
+                            {g.items.map((i) => (
+                              <li><a href={url(i.href)} class={Astro.url.pathname.endsWith(i.href) ? 'selected_menu' : undefined}>{i.label}</a></li>
+                            ))}
+                          </ul>
+                        </div>
+                      </>
+                    ))}
+                  </div>
+                  <div class="clear"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="footer">
+          <div class="section">
+            <div class="text-box">
+              <p>Groupe Folklorique Le Pays Gavot - Gap</p>
+              <p><a href={site.footer.facebook} target="_blank" rel="noopener">Retrouvez-nous sur Facebook</a></p>
+            </div>
+            <div class="block">
+              <p>
+                <a href={url('/')}>Accueil</a> /
+                <a href={url('/contact.html')}>Nous contacter</a> /
+                <a href={url('/rss.xml')}>Flux RSS <img src={url('/img/rss.png')} alt="rss" style="vertical-align: middle;" /></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script is:inline src={url('/js/site.js')}></script>
+  </body>
+</html>
