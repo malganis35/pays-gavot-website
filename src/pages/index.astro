@@ -1,13 +1,17 @@
 ---
-// Page d'accueil provisoire : sera remplacée par la reproduction fidèle de crawl/index.html.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/base';
+import page from '../content/pages/index.json';
 ---
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <title>Groupe Folklorique Le Pays Gavot - Gap</title>
-  </head>
-  <body>
-    <h1>Groupe Folklorique Le Pays Gavot</h1>
-    <p>Migration en cours.</p>
-  </body>
-</html>
+<BaseLayout title={page.title} description={page.description} keywords={page.keywords} active={page.active}>
+  {page.posts.map((post) => (
+    <div class="post">
+      <div class="meta">
+        <h2>{post.titleHref ? <a href={post.titleHref}>{post.title}</a> : post.title}</h2>
+      </div>
+      <div class="entry-content" set:html={withBase(post.html)} />
+      {post.date && <br />}
+      {post.date && <span class="date">{post.date}</span>}
+    </div>
+  ))}
+</BaseLayout>
