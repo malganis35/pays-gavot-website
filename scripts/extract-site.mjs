@@ -39,6 +39,21 @@ function cleanContent($, root) {
   root.find('[onclick]').removeAttr('onclick');
 }
 
+// Liens morts du site d'origine : réécrits, images retirées ou liens retirés (texte conservé). Voir link-fixes.json.
+const FIXES = JSON.parse(readFileSync(new URL('./link-fixes.json', import.meta.url), 'utf8'));
+function applyLinkFixes($, root) {
+  root.find('[href],[src]').each((_, el) => {
+    for (const attr of ['href', 'src']) {
+      const v = $(el).attr(attr);
+      if (v && FIXES.rewrite[v]) $(el).attr(attr, FIXES.rewrite[v]);
+    }
+  });
+  root.find('img').filter((_, el) => FIXES.removeImages.includes($(el).attr('src'))).remove();
+  root.find('a').filter((_, el) => FIXES.unlink.includes($(el).attr('href'))).each((_, el) => {
+    $(el).replaceWith($(el).contents());
+  });
+}
+
 // Nom de sortie : "68+presentation-du-groupe.html" -> "68+presentation-du-groupe", "contact.php" -> "contact",
 // "galerie.php?page=2" -> "galerie-page-2"
 const outName = (file) => file.replace(/\.(html|php)\?(page|annee)=(\d+)$/, '-$2-$3').replace(/\.(html|php)$/, '');
@@ -75,6 +90,7 @@ for (const file of files) {
   }
   cleanContent($, content);
   fixHtml($, content);
+  applyLinkFixes($, content);
 
   const meta = (n) => $(`meta[name="${n}"]`).attr('content') ?? '';
   const name = outName(file);

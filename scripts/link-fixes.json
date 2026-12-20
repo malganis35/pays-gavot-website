@@ -1,0 +1,18 @@
+{
+  "_comment": "Corrections de liens morts du site d'origine (cibles introuvables sur l'ancien serveur). Appliquées par extract-site.mjs.",
+  "rewrite": {
+    "/uploaded/semenaire/lou-semenaire.mp3": "/uploaded/1_Lou_Semenaire/lou-semenaire.mp3",
+    "/uploaded/logo/c38ca4c897731fde49e82011b1d84f3a.jpg": "/uploaded/logo-pays-gavot.jpg",
+    "/30+lou-semenaire.html": "/71+lou-semenaire.html"
+  },
+  "removeImages": [
+    "/uploaded/semenaire/2012-reunion-semenaire-jpg.jpg",
+    "/uploaded/semenaire/cd semenaire.jpg"
+  ],
+  "unlink": [
+    "/uploaded/semenaire/bulletin-dabonnement.doc",
+    "/uploaded/semenaire/textes-du-cd.doc",
+    "/uploaded/17-laura.doc",
+    "/uploaded/la-poesie-danielle.doc"
+  ]
+}
