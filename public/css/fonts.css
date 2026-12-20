@@ -1,0 +1,59 @@
+@font-face {  
+    font-family: "amatic";  
+    src: url( ../fonts/AmaticSC-Regular.ttf ); /* IE */  
+    src: local("amatic"), url("../fonts/AmaticSC-Regular.ttf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "caviar dreams";  
+    src: url( ../fonts/CaviarDreams.ttf ); /* IE */  
+    src: local("caviar dreams"), url("../fonts/CaviarDreams.ttf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "exo";  
+    src: url( ../fonts/Exo-Regular.otf ); /* IE */  
+    src: local("exo"), url("../fonts/Exo-Regular.otf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "great vibes";  
+    src: url( ../fonts/GreatVibes-Regular.otf ); /* IE */  
+    src: local("exo"), url("../fonts/GreatVibes-Regular.otf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "lato";  
+    src: url( ../fonts/Lato-Regular.ttf ); /* IE */  
+    src: local("lato"), url("../fonts/Lato-Regular.ttf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "Lin biolinum";  
+    src: url( ../fonts/LinBiolinum_R.otf ); /* IE */  
+    src: local("Lin biolinum"), url("../fonts/LinBiolinum_R.otf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "Open Sans";  
+    src: url( ../fonts/OpenSans-Regular.ttf ); /* IE */  
+    src: local("Lin biolinum"), url("../fonts/OpenSans-Regular.ttf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "Pacifico";  
+    src: url( ../fonts/Pacifico.ttf ); /* IE */  
+    src: local("Pacifico"), url("../fonts/Pacifico.ttf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "Walkway";  
+    src: url( ../fonts/Walkway_SemiBold.ttf ); /* IE */  
+    src: local("Walkway"), url("../fonts/Walkway_SemiBold.ttf") format("truetype"); /*Other*/  
+}
+
+@font-face {  
+    font-family: "Myriad Pro";  
+    src: url( ../fonts/MyriadWebPro.ttf ); /* IE */  
+    src: local("Myriad Pro"), url("../fonts/MyriadWebPro.ttf") format("truetype"); /*Other*/  
+}

@@ -1,0 +1,98 @@
+
+/*** ESSENTIAL STYLES ***/
+
+ul#onglet {
+	line-height:	1.0;
+}
+
+ul#onglet ul {
+	position:		absolute;
+	top:			-999em;
+	width:			13em; // left offset of submenus need to match (see below)
+        
+}
+
+ul#onglet ul li {
+	width: 120px;
+        padding:10px;
+}
+
+ul#onglet li:hover {
+	visibility:		inherit; /* fixes IE7 'sticky bug' */
+}
+ul#onglet li {
+	float:			left;
+	position:		relative;
+}
+ul#onglet a {
+	display:		block;
+	position:		relative;
+}
+
+ul#onglet li:hover ul,
+ul#onglet li.sfHover ul {
+	left:			0;
+	top:			2.2em; // match top ul list item height 
+	z-index:		9999;
+}
+ul#onglet li:hover li ul,
+ul#onglet li.sfHover li ul {
+	top:			0em;
+        z-index:		9999;
+}
+ul#onglet li li:hover ul,
+ul#onglet li li.sfHover ul {
+	left:			10em; // match ul width 
+	top:			0;
+        
+}
+ul#onglet li li:hover li ul,
+ul#onglet li li.sfHover li ul {
+	top:			-999em;
+}
+ul#onglet li li li:hover ul,
+ul#onglet li li li.sfHover ul {
+	left: 13em; // match ul width 
+	top: 0;
+}
+
+ul#onglet a span.sf-sub-indicator {
+    padding : 0px;
+    visibility: hidden;
+    height:0px;
+}
+
+ul#onglet li li {
+    line-height: 20px;
+    background:inherit;
+    background-color: #003a69;
+    color:white;
+    border-bottom: solid #fff 1px;
+}
+ul#onglet li li a {
+    background:inherit;
+    color:white;
+    height: inherit; 
+    line-height: inherit;
+    width:120px;
+}
+ul#onglet ul.backcolr {
+    bottom: 0px!important;
+}
+
+ul#onglet li li:hover,
+ul#onglet li li li:hover
+{
+    background-color: #91cbe9;
+    color: #003254;
+}
+
+ul#onglet li li:hover li a,
+ul#onglet li li li:hover a {
+    color: #fff;
+}
+
+ul#onglet li li:hover a,
+ul#onglet li li li:hover a {
+    color: #003254;
+}

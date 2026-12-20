@@ -1,0 +1,30 @@
+
+
+.notSelected {
+    background-color: #005278;
+    color: #FFFFFF;
+}
+
+.nb-supporters, .euros-collect {
+    color: #003052;
+}
+
+.asterix {
+    color: ;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cotizasso-btn {
+    text-decoration: none !important;
+    display: inline-block;
+    width: auto !important;
+    color: #fff !important;
+    margin-top: 8px !important;
+    padding: 8px 125px 8px 5px !important;
+    background: url(../img/bg_right_btn_cotizasso.png) no-repeat right #00345A !important;
+}
+
+.cotizasso-btn:hover {
+    opacity: 0.8;
+}
