@@ -1,0 +1,32 @@
+---
+// Page de résultats de la recherche (Pagefind). L'index est généré au build : `pagefind --site dist`.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/base';
+---
+<BaseLayout title="Rechercher - Groupe Folklorique Le Pays Gavot - Gap" active={null} searchable={false}>
+  <Fragment slot="head">
+    <link rel="stylesheet" href={url('/pagefind/pagefind-ui.css')} />
+    <script is:inline src={url('/pagefind/pagefind-ui.js')}></script>
+  </Fragment>
+  <div class="text-news">
+    <h1>Rechercher sur le site</h1>
+    <div id="search"></div>
+    <noscript><p>La recherche nécessite JavaScript.</p></noscript>
+  </div>
+  <script is:inline define:vars={{ bundle: url('/pagefind/') }}>
+    window.addEventListener('DOMContentLoaded', function () {
+      var ui = new PagefindUI({
+        element: '#search',
+        bundlePath: bundle,
+        showImages: false,
+        showSubResults: false,
+        resetStyles: false,
+        translations: {
+          placeholder: 'Entrez les termes que vous recherchez',
+        },
+      });
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+</BaseLayout>
