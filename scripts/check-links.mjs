@@ -10,6 +10,7 @@ import * as cheerio from 'cheerio';
 const dist = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'dist';
 const roots = [dist, 'public'];
 const media = (process.env.MEDIA_BASE_URL ?? '').replace(/\/$/, '');
+const basePath = (process.env.BASE_PATH ?? '').replace(/\/$/, ''); // ex. /pays-gavot-website (GitHub Pages en sous-dossier)
 const haveLocalMedia = existsSync(join('public', 'uploaded'));
 
 const walk = (d) => readdirSync(d).flatMap((f) => {
@@ -34,6 +35,7 @@ for (const file of walk(dist).filter((f) => f.endsWith('.html'))) {
     if (!ref || /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref)) return; // externe, mailto, ancre
     ref = decodeURIComponent(ref.split('#')[0]);
     if (!ref) return;
+    if (basePath && (ref === basePath || ref.startsWith(basePath + '/'))) ref = ref.slice(basePath.length) || '/';
     const hasQuery = ref.includes('?');
     const clean = ref.split('?')[0];
     const target = clean.startsWith('/') ? clean : join(dirname(page), clean);
