@@ -11,5 +11,8 @@
   "dependencies": {
     "astro": "^7.5.2",
     "pagefind": "^1.6.0"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0"
   }
 }
