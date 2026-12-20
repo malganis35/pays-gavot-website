@@ -12,9 +12,11 @@ from urllib.parse import unquote, urljoin, urlparse
 BASE = "https://gap-pays-gavot.asso-web.com/"
 HOSTS = {"gap-pays-gavot.asso-web.com", "static.asso-web.com"}
 EXT = {"css", "js", "jpg", "jpeg", "png", "gif", "svg", "ico", "ttf", "otf",
-       "woff", "woff2", "eot", "mp3", "pdf", "cur"}
+       "woff", "woff2", "eot", "mp3", "pdf", "cur", "doc", "docx", "xls", "xlsx",
+       "ppt", "pptx", "odt", "ods", "zip", "txt"}
 SKIP = ("/js/ckeditor/",)  # éditeur d'administration, inutile en statique
-REF = re.compile(r"""(?:src|href)\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)""", re.I)
+# Valeurs entre guillemets doubles OU simples (une apostrophe est valide dans une URL entre guillemets doubles)
+REF = re.compile(r"""(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)')|url\(\s*["']?([^"')]+)["']?\s*\)""", re.I)
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "crawl")
 found = set()
@@ -25,8 +27,8 @@ for f in root.rglob("*"):
     page_url = BASE + f.relative_to(root).as_posix()
     text = f.read_text(errors="ignore")
     for m in REF.finditer(text):
-        ref = (m.group(1) or m.group(2)).strip()
-        if ref.startswith(("data:", "javascript:", "mailto:", "#")):
+        ref = (m.group(1) or m.group(2) or m.group(3)).strip()
+        if ref.startswith(("data:", "javascript:", "mailto:", "#")) or '"' in ref:  # '"' : code JS inline
             continue
         u = urlparse(urljoin(page_url, ref))
         if u.netloc not in HOSTS:
