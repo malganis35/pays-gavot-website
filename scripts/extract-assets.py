@@ -7,7 +7,7 @@ Usage : python3 -I scripts/extract-assets.py [dossier_crawl]
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 BASE = "https://gap-pays-gavot.asso-web.com/"
 HOSTS = {"gap-pays-gavot.asso-web.com", "static.asso-web.com"}
@@ -34,7 +34,7 @@ for f in root.rglob("*"):
         ext = u.path.rsplit(".", 1)[-1].lower() if "." in u.path.rsplit("/", 1)[-1] else ""
         if ext not in EXT or any(s in u.path for s in SKIP):
             continue
-        target = root / u.path.lstrip("/")
+        target = root / unquote(u.path).lstrip("/")  # wget enregistre les noms décodés
         if target.exists():
             continue
         found.add(f"{BASE}{u.path.lstrip('/')}" if u.netloc == "gap-pays-gavot.asso-web.com"
