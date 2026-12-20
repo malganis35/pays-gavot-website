@@ -19,6 +19,7 @@ function fixUrl(u) {
     .replace(/^\/(contact|evenement|evenement-passe|galerie|rechercher)\.php/, '/$1.html')
     .replace(/^\/index\.php$/, '/')
     // Pages de liste paginées/filtrées : une page statique par valeur (galerie.php?page=2 -> galerie-page-2.html)
+    .replace(/^\/(galerie|evenement-passe|evenement)\.html\?page=1$/, '/$1.html') // 1re page = page de base
     .replace(/^\/(galerie|evenement-passe|evenement)\.html\?(page|annee)=(\d+)$/, '/$1-$2-$3.html');
 }
 
@@ -56,11 +57,22 @@ if (!args.length) {
 let site = null;
 const stats = {};
 
+// Un lien mort du site d'origine redirige (302) vers l'accueil : wget en a gardé une copie de l'accueil.
+// On ignore toute page dont le contenu est identique à celui de l'accueil.
+const homeHtml = (() => {
+  const $h = cheerio.load(readFileSync(`${CRAWL}/index.html`, 'utf8'), { decodeEntities: false });
+  return $h('#content').html()?.trim();
+})();
+
 for (const file of files) {
   const $ = cheerio.load(readFileSync(`${CRAWL}/${file}`, 'utf8'), { decodeEntities: false });
   const content = $('#content');
   if (!content.length) { console.warn(`ignoré (pas de #content) : ${file}`); continue; }
 
+  if (file !== 'index.html' && content.html()?.trim() === homeHtml) {
+    console.warn(`ignoré (copie de l'accueil : redirection d'un lien mort) : ${file}`);
+    continue;
+  }
   cleanContent($, content);
   fixHtml($, content);
 
