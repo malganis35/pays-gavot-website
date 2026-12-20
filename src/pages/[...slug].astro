@@ -25,11 +25,16 @@ export function getStaticPaths() {
 const { page } = Astro.props as { page: PageData };
 
 // Formulaire de contact : Altcha et le traitement PHP disparaissent ; l'envoi passe par un service tiers
-// (Formspree / Web3Forms) dont l'URL est fournie par PUBLIC_CONTACT_ENDPOINT.
+// (Formspree) dont l'URL est fournie par PUBLIC_CONTACT_ENDPOINT.
 let html = page.html;
 if (page.path === 'contact') {
   const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
-  html = html.replace(/<form action="[^"]*"/, `<form action="${endpoint}"`);
+  html = html
+    .replace(/<form action="[^"]*"/, `<form action="${endpoint}"`)
+    .replace('type="text" name="email"', 'type="email" name="email"')
+    // Anti-spam Formspree : champ piège invisible, ignoré par les visiteurs
+    .replace('<input type="submit"', '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">\n<input type="submit"')
+    .replace('</form>', '</form>\n<p id="contact-status" role="status" aria-live="polite"></p>');
 }
 ---
 <BaseLayout title={page.title} description={page.description} keywords={page.keywords} active={page.active} searchTitle={page.heading}>

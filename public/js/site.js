@@ -68,3 +68,30 @@ $(function () {
   });
   render();
 });
+
+// Formulaire de contact : envoi via Formspree (AJAX), confirmation affichée sur la page
+$(function () {
+  var $form = $('form.form_ssfond');
+  if (!$form.length) return;
+  var $status = $('#contact-status');
+  $form.on('submit', function (e) {
+    e.preventDefault();
+    var action = $form.attr('action');
+    if (!action) {
+      $status.css('color', '#b00020').text("L'envoi de messages n'est pas disponible pour le moment. Écrivez-nous sur Facebook : https://www.facebook.com/paysgavotgap");
+      return;
+    }
+    var $btn = $form.find('input[type=submit]').prop('disabled', true);
+    $status.css('color', '').text('Envoi en cours…');
+    fetch(action, { method: 'POST', body: new FormData($form[0]), headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        $form[0].reset();
+        $status.css('color', '#2e7d32').text('Merci ! Votre message a bien été envoyé.');
+      })
+      .catch(function () {
+        $status.css('color', '#b00020').text("Le message n'a pas pu être envoyé. Merci de réessayer plus tard.");
+      })
+      .then(function () { $btn.prop('disabled', false); });
+  });
+});
