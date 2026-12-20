@@ -1,0 +1,342 @@
+{
+  "logo": "/uploaded/logo/5a911fe6d66d5785c919d3fb7497f7f3.png",
+  "siteTitle": "Groupe Folklorique Le Pays Gavot - Gap",
+  "nav": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "href": "/evenement.html",
+      "label": "Les événements"
+    },
+    {
+      "href": "/galerie.html",
+      "label": "Galerie photo"
+    },
+    {
+      "href": "/contact.html",
+      "label": "Contact"
+    }
+  ],
+  "events": [
+    {
+      "href": "/evenement-161-pastorale-des-gavots.html",
+      "label": "20/12 Pastorale des Gavots"
+    }
+  ],
+  "news": [
+    {
+      "href": "/actualite-85-infos.html",
+      "label": "Infos"
+    }
+  ],
+  "gallery": [
+    {
+      "href": "/galerie-137-festival-de-folklore-2014.html",
+      "img": "/uploaded/photo/mini_festival-de-folklore-2014-53d01ab473530.jpg",
+      "label": "FESTIVAL DE FOLKLORE 2014"
+    }
+  ],
+  "menu": [
+    {
+      "title": "Le Groupe",
+      "open": true,
+      "items": [
+        {
+          "href": "/68+presentation-du-groupe.html",
+          "label": "Presentation du Groupe"
+        },
+        {
+          "href": "/61+inscriptions-au-groupe.html",
+          "label": "Inscriptions au Groupe"
+        },
+        {
+          "href": "/92+40-ans.html",
+          "label": "40 ANS"
+        },
+        {
+          "href": "/67+les-danseurs.html",
+          "label": "Les Danseurs"
+        },
+        {
+          "href": "/70+les-enfants.html",
+          "label": "Les Enfants"
+        },
+        {
+          "href": "/75+les-patoisants.html",
+          "label": "Les Patoisants"
+        },
+        {
+          "href": "/147+les-dentelieres.html",
+          "label": "Les Dentelieres"
+        },
+        {
+          "href": "/62+le-theatre.html",
+          "label": "Le Theatre"
+        },
+        {
+          "href": "/59+la-bibliotheque.html",
+          "label": "La Bibliotheque"
+        },
+        {
+          "href": "/128+magnets.html",
+          "label": "Magnets"
+        },
+        {
+          "href": "/190+jeu.html",
+          "label": "Jeu"
+        }
+      ]
+    },
+    {
+      "title": "Notre revue",
+      "open": true,
+      "items": [
+        {
+          "href": "/71+lou-semenaire.html",
+          "label": "Lou Semenaire"
+        },
+        {
+          "href": "/63+prononciation-du-patois.html",
+          "label": "Prononciation du patois"
+        },
+        {
+          "href": "/76+abonnement-au-semenaire.html",
+          "label": "Abonnement au Semenaire"
+        },
+        {
+          "href": "/151+reliure.html",
+          "label": "Reliure"
+        },
+        {
+          "href": "/54+index.html",
+          "label": "Index"
+        },
+        {
+          "href": "/58+points-de-vente.html",
+          "label": "Points de vente"
+        },
+        {
+          "href": "/60+reunion-annuelle.html",
+          "label": "Reunion annuelle"
+        }
+      ]
+    },
+    {
+      "title": "Nos publications",
+      "open": true,
+      "items": [
+        {
+          "href": "/78+livres.html",
+          "label": "Livres"
+        },
+        {
+          "href": "/79+cd.html",
+          "label": "CD"
+        },
+        {
+          "href": "/160+disque-vinyle.html",
+          "label": "Disque vinyle"
+        }
+      ]
+    },
+    {
+      "title": "Liens",
+      "open": true,
+      "items": [
+        {
+          "href": "/187+le-cercle-alpin-arts-et-traditions.html",
+          "label": "Le Cercle Alpin - Arts et Traditions"
+        },
+        {
+          "href": "/139+cngff.html",
+          "label": "CNGFF"
+        },
+        {
+          "href": "/107+la-tay-ole.html",
+          "label": "La Taïole"
+        },
+        {
+          "href": "/106+les-mantenaires-chansouris.html",
+          "label": "Les Mantenaires Chansouris"
+        },
+        {
+          "href": "/186+collectif-provence.html",
+          "label": "Collectif Provence"
+        },
+        {
+          "href": "/123+lou-felibrige.html",
+          "label": "Lou Felibrige"
+        },
+        {
+          "href": "/174+les-amis-de-font-sy-gugne.html",
+          "label": "Les Amis de Font-Ségugne"
+        },
+        {
+          "href": "/108+ville-de-gap.html",
+          "label": "Ville de Gap"
+        },
+        {
+          "href": "/172+toutle05-fr.html",
+          "label": "toutle05.fr"
+        },
+        {
+          "href": "/188+france-3.html",
+          "label": "France 3"
+        }
+      ]
+    },
+    {
+      "title": "Le Festival International de Folklore",
+      "open": false,
+      "items": [
+        {
+          "href": "/96+2012-26e-festival.html",
+          "label": "2012 - 26e festival"
+        },
+        {
+          "href": "/57+2011-25e-festival-international-de-folklore-de-gap.html",
+          "label": "2011 - 25e festival international de folklore de Gap"
+        },
+        {
+          "href": "/51+2010-24e-festival-de-folklore.html",
+          "label": "2010 - 24e Festival de folklore"
+        },
+        {
+          "href": "/72+2009-23e-festival-de-folklore.html",
+          "label": "2009 - 23e Festival de Folklore"
+        }
+      ]
+    },
+    {
+      "title": "Les Spectacles",
+      "open": false,
+      "items": [
+        {
+          "href": "/170+2016-spectacle-de-printemps.html",
+          "label": "2016 Spectacle de printemps"
+        },
+        {
+          "href": "/133+2014-spectacle-de-printemps.html",
+          "label": "2014 Spectacle de printemps"
+        },
+        {
+          "href": "/101+2013-spectacle-de-printemps.html",
+          "label": "2013 Spectacle de printemps"
+        },
+        {
+          "href": "/104+2013-40-ans-au-quattro.html",
+          "label": "2013 40 ans au Quattro"
+        },
+        {
+          "href": "/103+2012-la-pastorale.html",
+          "label": "2012 La Pastorale"
+        },
+        {
+          "href": "/66+2012-spectacle-de-printemps.html",
+          "label": "2012 Spectacle de printemps"
+        },
+        {
+          "href": "/65+2011-la-pastorale.html",
+          "label": "2011 La Pastorale"
+        },
+        {
+          "href": "/55+2011-spectacle-de-printemps.html",
+          "label": "2011 Spectacle de printemps"
+        },
+        {
+          "href": "/53+2010-spectacle-de-printemps-any-n-y-la-fiera.html",
+          "label": "2010 Spectacle de printemps - Anèn à la fiera"
+        },
+        {
+          "href": "/73+2009-la-pastorale.html",
+          "label": "2009 La Pastorale"
+        }
+      ]
+    },
+    {
+      "title": "Les Sorties",
+      "open": false,
+      "items": [
+        {
+          "href": "/129+2014-ya-sigoyer.html",
+          "label": "2014 À Sigoyer"
+        },
+        {
+          "href": "/81+2012-festivpatois-y-trescly-oux.html",
+          "label": "2012 Festiv'Patois à Trescléoux"
+        },
+        {
+          "href": "/74+2009-festival-de-folklore-en-galice-espagne.html",
+          "label": "2009 Festival de folklore en Galice (Espagne)"
+        },
+        {
+          "href": "/77+2007-la-pegoulado-arles.html",
+          "label": "2007 La Pegoulado - Arles"
+        },
+        {
+          "href": "/52+transhumance-dans-le-valgaudemar.html",
+          "label": "Transhumance dans le Valgaudemar"
+        }
+      ]
+    },
+    {
+      "title": "Participations",
+      "open": false,
+      "items": [
+        {
+          "href": "/176+2017.html",
+          "label": "2017"
+        },
+        {
+          "href": "/171+2016.html",
+          "label": "2016"
+        },
+        {
+          "href": "/159+2015-forum-des-associations.html",
+          "label": "2015 Forum des associations"
+        },
+        {
+          "href": "/154+2015-festo-dou-pople-prouvy-ny-au.html",
+          "label": "2015 Festo dou Pople Prouvènçau"
+        },
+        {
+          "href": "/155+2015-foire-internationale-de-berre.html",
+          "label": "2015 Foire internationale de Berre"
+        },
+        {
+          "href": "/135+2014-foire-internationale-berre-letang.html",
+          "label": "2014 Foire internationale Berre L'Etang"
+        },
+        {
+          "href": "/132+2014-printemps-des-poy-tes.html",
+          "label": "2014 Printemps des Poètes"
+        },
+        {
+          "href": "/131+2014-les-gapianades.html",
+          "label": "2014 Les Gapianades"
+        },
+        {
+          "href": "/124+2013-marchy-de-noy-l.html",
+          "label": "2013 Marché de Noël"
+        },
+        {
+          "href": "/119+2013-forum-des-associations.html",
+          "label": "2013 Forum des associations"
+        },
+        {
+          "href": "/121+2013-miry-io-dor.html",
+          "label": "2013 Mirèio d'or"
+        },
+        {
+          "href": "/99+2013-printemps-des-poy-tes.html",
+          "label": "2013 Printemps des Poètes"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "facebook": "https://www.facebook.com/paysgavotgap"
+  }
+}
