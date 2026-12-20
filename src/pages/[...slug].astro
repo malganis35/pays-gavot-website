@@ -1,0 +1,36 @@
+---
+// Route unique pour toutes les pages extraites de l'ancien site (accueil, articles, événements, galeries…).
+// Le nom de fichier de sortie reprend l'URL d'origine : "68+presentation-du-groupe" -> /68+presentation-du-groupe.html
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/base';
+
+interface PageData {
+  path: string;
+  title: string;
+  description: string;
+  keywords: string;
+  active: string | null;
+  html: string;
+}
+
+export function getStaticPaths() {
+  const modules = import.meta.glob<{ default: PageData }>('../content/pages/*.json', { eager: true });
+  return Object.values(modules).map(({ default: page }) => ({
+    params: { slug: page.path === 'index' ? undefined : page.path },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: PageData };
+
+// Formulaire de contact : Altcha et le traitement PHP disparaissent ; l'envoi passe par un service tiers
+// (Formspree / Web3Forms) dont l'URL est fournie par PUBLIC_CONTACT_ENDPOINT.
+let html = page.html;
+if (page.path === 'contact') {
+  const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
+  html = html.replace(/<form action="[^"]*"/, `<form action="${endpoint}"`);
+}
+---
+<BaseLayout title={page.title} description={page.description} keywords={page.keywords} active={page.active}>
+  <Fragment set:html={withBase(html)} />
+</BaseLayout>
