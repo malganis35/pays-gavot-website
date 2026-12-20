@@ -7,7 +7,7 @@ Site de l'association « Groupe Folklorique Le Pays Gavot » (Gap). Mandat de mi
 - **Stack** : Astro, build statique, déploiement GitHub Pages via GitHub Actions.
 - **Design** : copie fidèle (réutiliser le CSS/HTML d'origine nettoyé), refonte éventuelle plus tard.
 - **Fonctions dynamiques** : services tiers gratuits.
-  - Contact : Formspree ou Web3Forms (choix du service à confirmer avec l'utilisateur).
+  - Contact : Formspree (choisi). URL du formulaire dans `PUBLIC_CONTACT_ENDPOINT` (variable de dépôt GitHub en CI).
   - Recherche : Pagefind.
   - Forum / connexion / inscription : supprimés, lien Facebook https://www.facebook.com/paysgavotgap.
   - Calendrier `?m=&a=` : pages statiques ou JS à partir d'un JSON d'événements.

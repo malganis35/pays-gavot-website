@@ -12,7 +12,7 @@ avec les mêmes URLs et un rendu fidèle. Mandat de l'association confirmé par 
 |---|---|
 | Stack | Astro (sortie statique, `build.format: 'file'`), Pagefind pour la recherche |
 | Design | Copie fidèle du CSS/HTML d'origine nettoyé |
-| Dynamique | Services tiers gratuits : contact = Formspree ou Web3Forms (choix à faire), recherche = Pagefind |
+| Dynamique | Services tiers gratuits : contact = **Formspree** (choisi), recherche = Pagefind |
 | Forum, connexion, « Espace membre », « Dernières modifications » | Supprimés (le forum répond 404 à la source) |
 | Médias (181 Mo+) | **Jamais dans git.** Hébergés sur **Cloudflare R2** (mise en place plus tard). `public/uploaded/` est ignoré par git |
 | Git | Commits conventionnels, **unitaires et logiques** (pas de mass commits), aucun élément lourd, pas de `git push` sans demande |
