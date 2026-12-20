@@ -10,6 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PAGE_WAIT="${PAGE_WAIT:-10}"
 ASSET_WAIT="${ASSET_WAIT:-1}"
+BASE="https://gap-pays-gavot.asso-web.com"
 UA="pays-gavot-migration"
 
 [ -f inventory/urls.txt ] || ./scripts/inventory.sh
@@ -20,6 +21,18 @@ echo "== Étape 1 : pages (délai ${PAGE_WAIT}s) =="
   --wait="$PAGE_WAIT" --random-wait --user-agent="$UA" \
   --domains=gap-pays-gavot.asso-web.com \
   -o ../logs/mirror-pages.log -i ../inventory/urls.txt) || echo "wget pages : code $? (erreurs 404 possibles, voir logs/mirror-pages.log)"
+
+# Pages de liste paginées/filtrées (?page=N, ?annee=AAAA) : absentes du sitemap, ni interdites par robots.txt.
+# Deux tours : une page de liste peut en révéler d'autres.
+echo "== Pages de liste (délai ${PAGE_WAIT}s) =="
+for round in 1 2; do
+  grep -ohE 'href="/?(galerie|evenement-passe|evenement)\.php\?(page|annee)=[0-9]+"' crawl/*.php crawl/*.html 2>/dev/null \
+    | sed -E 's#href="/?##; s#"$##' | sort -u | sed "s#^#$BASE/#" > "logs/list-pages$round.txt"
+  [ -s "logs/list-pages$round.txt" ] || break
+  (cd crawl && wget -x -nH -nc --restrict-file-names=unix --wait="$PAGE_WAIT" --random-wait \
+    --user-agent="$UA" --domains=gap-pays-gavot.asso-web.com \
+    -o "../logs/mirror-lists$round.log" -i "../logs/list-pages$round.txt") || echo "wget listes : code $?"
+done
 
 # Polices : servies par le CDN static.asso-web.com/201/fonts/ (404 sur le domaine du site)
 echo "== Polices (CDN static) =="
