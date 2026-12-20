@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # URL publique du formulaire Formspree (variable de dépôt, pas un secret)
+          PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
       - run: ./scripts/compare-urls.sh dist
       - uses: actions/upload-pages-artifact@v3
         with:
