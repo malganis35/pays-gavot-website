@@ -1,5 +1,6 @@
 crawl/
 logs/
+public/uploaded/
 node_modules/
 dist/
 .astro/
