@@ -26,12 +26,25 @@ echo "== Étape 1 : pages (délai ${PAGE_WAIT}s) =="
 # Deux tours : une page de liste peut en révéler d'autres.
 echo "== Pages de liste (délai ${PAGE_WAIT}s) =="
 for round in 1 2; do
-  grep -ohE 'href="/?(galerie|evenement-passe|evenement)\.php\?(page|annee)=[0-9]+"' crawl/*.php crawl/*.html 2>/dev/null \
+  grep -ohE 'href="/?(galerie|evenement-passe|evenement)\.php\?(page|annee)=[0-9]+"' crawl/*.php* crawl/*.html 2>/dev/null \
     | sed -E 's#href="/?##; s#"$##' | sort -u | sed "s#^#$BASE/#" > "logs/list-pages$round.txt"
   [ -s "logs/list-pages$round.txt" ] || break
   (cd crawl && wget -x -nH -nc --restrict-file-names=unix --wait="$PAGE_WAIT" --random-wait \
     --user-agent="$UA" --domains=gap-pays-gavot.asso-web.com \
     -o "../logs/mirror-lists$round.log" -i "../logs/list-pages$round.txt") || echo "wget listes : code $?"
+done
+
+# Pages liées mais absentes du sitemap (ex. galerie-38-…, actualite-41-…) : on les récupère si elles existent.
+echo "== Pages liées non listées (délai ${PAGE_WAIT}s) =="
+for round in 1 2; do
+  grep -ohE 'href="(https?://gap-pays-gavot\.asso-web\.com)?/?((galerie|actualite|evenement)-[0-9]+-[^"?]*|[0-9]+\+[^"?]*)\.html"' crawl/*.php* crawl/*.html 2>/dev/null \
+    | sed -E 's#href="(https?://gap-pays-gavot\.asso-web\.com)?/?##; s#"$##' | sort -u \
+    | while IFS= read -r f; do [ -f "crawl/$f" ] || echo "$BASE/$f"; done > "logs/linked-pages$round.txt"
+  [ -s "logs/linked-pages$round.txt" ] || break
+  # --max-redirect=0 : un lien mort redirige vers l'accueil (302), ne pas en sauvegarder une copie
+  (cd crawl && wget -x -nH -nc --restrict-file-names=unix --wait="$PAGE_WAIT" --random-wait --max-redirect=0 \
+    --user-agent="$UA" --domains=gap-pays-gavot.asso-web.com \
+    -o "../logs/mirror-linked$round.log" -i "../logs/linked-pages$round.txt") || echo "wget pages liées : code $? (404/redirections = liens morts d'origine)"
 done
 
 # Polices : servies par le CDN static.asso-web.com/201/fonts/ (404 sur le domaine du site)
